@@ -185,11 +185,261 @@
     }
 
     .luck-widget {
+      position: relative;
       display: flex;
       align-items: center;
       gap: 0.35rem;
       margin-left: 0.5rem;
       min-width: 0;
+    }
+
+    button.luck-counter {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* ---------- Luck toast: slides in from the right when the cat is tapped ---------- */
+    .luck-toast {
+      position: fixed;
+      top: 76px;
+      right: 16px;
+      z-index: 1050;
+      width: 300px;
+      padding: 0.8rem 0.9rem 0.75rem;
+      border: 1px solid #e3ecf4;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.97);
+      box-shadow: 0 14px 34px rgba(29, 58, 86, 0.18);
+      transform: translateX(calc(100% + 24px));
+      transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+    }
+
+    .luck-toast[hidden] {
+      display: block;
+      visibility: hidden;
+    }
+
+    .luck-toast.show {
+      transform: translateX(0);
+      visibility: visible;
+    }
+
+    .luck-toast p {
+      margin: 0;
+    }
+
+    .luck-toast .luck-toast-title {
+      padding-right: 1.4rem;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #1d3a56;
+    }
+
+    .luck-toast .luck-toast-sub {
+      margin-top: 0.35rem;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: #6b7f93;
+    }
+
+    .luck-toast-close {
+      position: absolute;
+      top: 0.35rem;
+      right: 0.5rem;
+      border: 0;
+      background: none;
+      color: #8094a8;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .luck-map-mini {
+      margin-top: 0.5rem;
+      aspect-ratio: 2 / 1;
+    }
+
+    /* ---------- Luck from the Earth section ---------- */
+    .main-content .luck-intro {
+      margin: 0 0 1rem 0;
+      color: #6b7f93;
+    }
+
+    .luck-board {
+      display: grid;
+      grid-template-columns: minmax(0, 2.4fr) minmax(200px, 1fr);
+      gap: 1.5rem;
+      align-items: center;
+      padding: 1.2rem;
+      border: 1px solid #e3ecf4;
+      border-radius: 16px;
+      background: radial-gradient(ellipse at 30% 20%, #f7fbff 0%, #eef4fa 100%);
+    }
+
+    .luck-map {
+      position: relative;
+      width: 100%;
+    }
+
+    .luck-map-big {
+      aspect-ratio: 2 / 1;
+    }
+
+    .luck-map canvas,
+    .luck-map svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .luck-map svg {
+      overflow: visible;
+    }
+
+    .luck-marker {
+      fill: rgba(243, 156, 18, 0.28);
+      stroke: #f39c12;
+      stroke-width: 1.2;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: luckPulse 2.4s ease-in-out infinite;
+      cursor: default;
+    }
+
+    .luck-marker.fresh {
+      animation: luckPop 0.9s ease-out 1, luckPulse 2.4s ease-in-out 0.9s infinite;
+    }
+
+    @keyframes luckPulse {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.35); opacity: 0.55; }
+    }
+
+    @keyframes luckPop {
+      0% { transform: scale(0.2); opacity: 1; }
+      60% { transform: scale(2.2); opacity: 0.8; }
+      100% { transform: scale(1); opacity: 0.95; }
+    }
+
+    .luck-side p {
+      margin: 0;
+    }
+
+    .main-content .luck-big {
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+      font-size: 2.6rem;
+      font-weight: 800;
+      line-height: 1.05;
+      color: #c77d0a;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .main-content .luck-big-label {
+      font-size: 0.9rem;
+      color: #8094a8;
+    }
+
+    .main-content .luck-from {
+      margin-top: 0.7rem;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #2c3e50;
+    }
+
+    .luck-top {
+      list-style: none;
+      margin: 0.5rem 0 0 0;
+      padding: 0;
+    }
+
+    .main-content .luck-top li {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.12rem 0;
+      font-size: 0.9rem;
+    }
+
+    .luck-top .luck-top-count {
+      font-weight: 700;
+      color: #c77d0a;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .luck-send {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.9rem;
+      padding: 0.4rem 0.9rem 0.4rem 0.45rem;
+      border: 1px solid rgba(243, 156, 18, 0.45);
+      border-radius: 999px;
+      background: #fff8e6;
+      color: #8a5a00;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .luck-send:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(243, 156, 18, 0.25);
+    }
+
+    .luck-send img {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+    }
+
+    .main-content .luck-you {
+      margin-top: 0.5rem;
+      font-size: 0.82rem;
+      color: #8094a8;
+    }
+
+    @media (max-width: 760px) {
+      .luck-board {
+        grid-template-columns: 1fr;
+      }
+
+      .luck-toast {
+        top: auto;
+        bottom: 16px;
+        right: 12px;
+        width: min(300px, calc(100vw - 24px));
+      }
+    }
+
+    body.dark-theme .luck-toast {
+      background: rgba(27, 30, 35, 0.97);
+      border-color: #2b3038;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+    }
+
+    body.dark-theme .luck-toast .luck-toast-title,
+    body.dark-theme .main-content .luck-from {
+      color: #e3f2fd;
+    }
+
+    body.dark-theme .luck-board {
+      border-color: #2b3038;
+      background: radial-gradient(ellipse at 30% 20%, #20262e 0%, #181b20 100%);
+    }
+
+    body.dark-theme .main-content .luck-big,
+    body.dark-theme .luck-top .luck-top-count {
+      color: #ffd86b;
+    }
+
+    body.dark-theme .luck-send {
+      background: rgba(82, 63, 0, 0.38);
+      border-color: rgba(255, 215, 0, 0.45);
+      color: #ffd86b;
     }
 
     .luck-counter {
@@ -2155,12 +2405,12 @@
         <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode">
           <span id="theme-icon">🌙</span>
         </button>
-        <div class="luck-widget" title="Luck Pool">
-          <img src="images/icons/luck.gif" alt="Luck Icon" class="luck-icon" id="luck-icon" title="Good Luck!">
-          <div class="luck-counter" aria-live="polite">
+        <div class="luck-widget">
+          <img src="images/icons/luck.gif" alt="Send good luck" class="luck-icon" id="luck-icon" title="Click to send good luck to the world">
+          <button type="button" class="luck-counter" id="luck-counter" title="See where the luck comes from">
             <span class="luck-counter-label">Luck Pool</span>
-            <span class="luck-counter-value" id="luck-count">0</span>
-          </div>
+            <span class="luck-counter-value" id="luck-count" aria-live="polite">0</span>
+          </button>
         </div>
         <div class="nav-toggle" id="nav-toggle">
           <span></span>
@@ -2170,6 +2420,13 @@
       </div>
     </div>
   </nav>
+
+  <div class="luck-toast" id="luck-toast" role="status" aria-live="polite" hidden>
+    <button type="button" class="luck-toast-close" id="luck-toast-close" aria-label="Close">&times;</button>
+    <p class="luck-toast-title" id="luck-toast-title">+1 luck sent</p>
+    <div class="luck-map luck-map-mini" id="luck-map-mini"></div>
+    <p class="luck-toast-sub" id="luck-toast-sub"></p>
+  </div>
 
   <div class="page-layout">
     <!-- Home / Profile: a sticky sidebar on wide screens, a header card on narrow screens -->
@@ -2867,6 +3124,23 @@
       </div>
     </section>
 
+    <!-- Luck from the Earth: shared luck pool on a dotted world map -->
+    <section id="luck">
+      <heading>Luck from the Earth</heading>
+      <p class="luck-intro">Tap the lucky cat to add yours. Every tap lands on the map.</p>
+      <div class="luck-board">
+        <div class="luck-map luck-map-big" id="luck-map-big" aria-label="World map of where the luck comes from"></div>
+        <div class="luck-side">
+          <p class="luck-big" id="luck-big">0</p>
+          <p class="luck-big-label">luck in the pool</p>
+          <p class="luck-from" id="luck-from"></p>
+          <ol class="luck-top" id="luck-top"></ol>
+          <button type="button" class="luck-send" id="luck-send"><img src="images/icons/luck.gif" alt="">Send luck</button>
+          <p class="luck-you" id="luck-you"></p>
+        </div>
+      </div>
+    </section>
+
     <!-- Visitor Map -->
     <div style="text-align: center; margin: 2rem 0;">
       <script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=ffffff&w=340&t=tt&d=LpkeCEOsLWcfMT_2Q--JRRvMAuxzTlQA23wCR6roJiY&co=2d78ad&cmo=3acc3a&cmn=ff5353&ct=ffffff&w=400'></script>
@@ -2942,77 +3216,374 @@
       }
     });
     
-    // Luck icon click effect
+    // Luck Pool: everyone's clicks go into one shared pool (a small Cloudflare
+    // Worker counts them per country, see luck-worker/). This browser also
+    // remembers its own clicks and falls back to them if the pool is offline.
+    const LUCK_API = 'https://luck-pool.luck-worker.workers.dev/luck';
     const luckIcon = document.getElementById('luck-icon');
     const luckCount = document.getElementById('luck-count');
-    const luckCounter = document.querySelector('.luck-counter');
+    const luckCounter = document.getElementById('luck-counter');
+    const luckToast = document.getElementById('luck-toast');
     const luckStorageKey = 'junliLuckPool';
+    const luckRegions = (() => {
+      try { return new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) { return null; }
+    })();
+    let worldTotal = null;      // null until the shared pool has answered
+    let worldCountries = [];
+    let pendingLuck = 0;        // clicks not yet sent to the pool
+    let luckFlushTimer = null;
+    let lastLuckCountry = null; // where this visitor's luck lands, once known
+    let toastTimer = null;
 
     function formatLuckCount(value) {
-      if (!Number.isFinite(value)) {
-        return '0';
-      }
-      if (value >= 10000000000) {
-        return '9.9B+';
-      }
-      if (value >= 1000000000) {
-        return (value / 1000000000).toFixed(1).replace(/\.0$/, '') + 'B';
-      }
-      if (value >= 1000000) {
-        return (value / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
-      }
-      if (value >= 1000) {
-        return (value / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
-      }
+      if (!Number.isFinite(value)) return '0';
+      if (value >= 10000000000) return '9.9B+';
+      if (value >= 1000000000) return (value / 1000000000).toFixed(1).replace(/\.0$/, '') + 'B';
+      if (value >= 1000000) return (value / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+      if (value >= 1000) return (value / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
       return String(value);
     }
 
     function getLuckPool() {
-      const savedValue = Number.parseInt(localStorage.getItem(luckStorageKey), 10);
-      return Number.isFinite(savedValue) && savedValue > 0 ? savedValue : 0;
+      try {
+        const savedValue = Number.parseInt(localStorage.getItem(luckStorageKey), 10);
+        return Number.isFinite(savedValue) && savedValue > 0 ? savedValue : 0;
+      } catch (e) {
+        return 0;
+      }
     }
 
-    function setLuckPool(value) {
-      localStorage.setItem(luckStorageKey, String(value));
-      luckCount.textContent = '+' + formatLuckCount(value);
-      luckCount.title = value.toLocaleString() + ' luck';
+    function saveLuckPool(value) {
+      try { localStorage.setItem(luckStorageKey, String(value)); } catch (e) { /* private mode */ }
     }
 
-    setLuckPool(getLuckPool());
-    
-    luckIcon.addEventListener('click', function(e) {
-      const nextLuckPool = getLuckPool() + 1;
-      setLuckPool(nextLuckPool);
+    function countryName(code) {
+      if (!code || code === 'XX' || code === 'T1') return 'somewhere on Earth';
+      try { return luckRegions ? luckRegions.of(code) : code; } catch (e) { return code; }
+    }
+
+    // ---------- dotted world map ----------
+    // ISO alpha-2 -> world-atlas (ISO numeric) id, for the countries the map draws
+    const LUCK_ISO = Object.fromEntries('AE:784,AF:004,AL:008,AM:051,AO:024,AQ:010,AR:032,AT:040,AU:036,AZ:031,BA:070,BD:050,BE:056,BF:854,BG:100,BI:108,BJ:204,BN:096,BO:068,BR:076,BS:044,BT:064,BW:072,BY:112,BZ:084,CA:124,CD:180,CF:140,CG:178,CH:756,CI:384,CL:152,CM:120,CN:156,CO:170,CR:188,CU:192,CY:196,CZ:203,DE:276,DJ:262,DK:208,DO:214,DZ:012,EC:218,EE:233,EG:818,EH:732,ER:232,ES:724,ET:231,FI:246,FJ:242,FK:238,FR:250,GA:266,GB:826,GE:268,GH:288,GL:304,GM:270,GN:324,GQ:226,GR:300,GT:320,GW:624,GY:328,HN:340,HR:191,HT:332,HU:348,ID:360,IE:372,IL:376,IN:356,IQ:368,IR:364,IS:352,IT:380,JM:388,JO:400,JP:392,KE:404,KG:417,KH:116,KP:408,KR:410,KW:414,KZ:398,LA:418,LB:422,LK:144,LR:430,LS:426,LT:440,LU:442,LV:428,LY:434,MA:504,MD:498,ME:499,MG:450,MK:807,ML:466,MM:104,MN:496,MR:478,MW:454,MX:484,MY:458,MZ:508,NA:516,NC:540,NE:562,NG:566,NI:558,NL:528,NO:578,NP:524,NZ:554,OM:512,PA:591,PE:604,PG:598,PH:608,PK:586,PL:616,PR:630,PS:275,PT:620,PY:600,QA:634,RO:642,RS:688,RU:643,RW:646,SA:682,SB:090,SD:729,SE:752,SI:705,SK:703,SL:694,SN:686,SO:706,SR:740,SS:728,SV:222,SY:760,SZ:748,TD:148,TF:260,TG:768,TH:764,TJ:762,TL:626,TM:795,TN:788,TR:792,TT:780,TW:158,TZ:834,UA:804,UG:800,US:840,UY:858,UZ:860,VE:862,VN:704,VU:548,YE:887,ZA:710,ZM:894,ZW:716'.split(',').map(p => p.split(':')));
+    let luckGeo = null;
+    let luckGeoLoading = null;
+    let freshCountry = null;
+
+    function loadScriptOnce(src) {
+      return new Promise((resolve, reject) => {
+        const el = document.createElement('script');
+        el.src = src;
+        el.onload = resolve;
+        el.onerror = reject;
+        document.head.appendChild(el);
+      });
+    }
+
+    function ensureLuckGeo() {
+      if (luckGeo) return Promise.resolve(luckGeo);
+      if (!luckGeoLoading) {
+        luckGeoLoading = (async () => {
+          await loadScriptOnce('https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js');
+          await loadScriptOnce('https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js');
+          await loadScriptOnce('https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js');
+          const topo = await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json').then(r => r.json());
+          const countries = topojson.feature(topo, topo.objects.countries).features.filter(f => f.id !== '010');
+          const indexById = new Map(countries.map((f, i) => [f.id, i]));
+          luckGeo = { countries, indexById };
+          return luckGeo;
+        })().catch(() => { luckGeoLoading = null; return null; });
+      }
+      return luckGeoLoading;
+    }
+
+    function drawLuckMap(host) {
+      if (!luckGeo || !host || !host.clientWidth) return;
+      const W = Math.round(host.clientWidth);
+      const H = Math.round(W / 2);
+      const dark = document.body.classList.contains('dark-theme');
+      const projection = d3.geoNaturalEarth1()
+        .fitExtent([[2, 2], [W - 2, H - 2]], { type: 'FeatureCollection', features: luckGeo.countries });
+
+      // Paint each country in its own colour on a hidden canvas, then sample a dot grid
+      const pick = document.createElement('canvas');
+      pick.width = W;
+      pick.height = H;
+      const pc = pick.getContext('2d', { willReadFrequently: true });
+      const pickPath = d3.geoPath(projection, pc);
+      luckGeo.countries.forEach((f, i) => {
+        pc.fillStyle = 'rgb(' + ((i + 1) & 255) + ',' + (((i + 1) >> 8) & 255) + ',0)';
+        pc.beginPath();
+        pickPath(f);
+        pc.fill();
+      });
+      const px = pc.getImageData(0, 0, W, H).data;
+
+      const counts = new Map();
+      let max = 1;
+      worldCountries.forEach(row => {
+        const idx = luckGeo.indexById.get(LUCK_ISO[row.country]);
+        if (idx !== undefined) {
+          counts.set(idx, row.count);
+          max = Math.max(max, row.count);
+        }
+      });
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let canvas = host.querySelector('canvas');
+      if (!canvas) {
+        canvas = document.createElement('canvas');
+        host.appendChild(canvas);
+      }
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+
+      const step = W > 520 ? 6 : 4.2;
+      const r = step * 0.3;
+      const base = dark ? 'rgba(144, 170, 196, 0.32)' : 'rgba(110, 140, 170, 0.30)';
+      for (let y = step / 2; y < H; y += step) {
+        for (let x = step / 2; x < W; x += step) {
+          const k = ((y | 0) * W + (x | 0)) * 4;
+          if (px[k + 3] !== 255) continue;
+          const idx = px[k] + (px[k + 1] << 8) - 1;
+          const c = counts.get(idx);
+          if (c) {
+            const t = Math.log(1 + c) / Math.log(1 + max);
+            ctx.fillStyle = 'rgba(' + Math.round(246 - 16 * t) + ',' + Math.round(196 - 70 * t) + ',' + Math.round(83 - 50 * t) + ',' + (0.75 + 0.25 * t) + ')';
+            ctx.beginPath();
+            ctx.arc(x, y, r * (1.15 + 0.35 * t), 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillStyle = base;
+            ctx.beginPath();
+            ctx.arc(x, y, r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      // Pulsing glow on every country that has sent luck
+      let svg = host.querySelector('svg');
+      if (!svg) {
+        svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        host.appendChild(svg);
+      }
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      svg.innerHTML = '';
+      const small = W <= 520;
+      worldCountries.forEach(row => {
+        const idx = luckGeo.indexById.get(LUCK_ISO[row.country]);
+        if (idx === undefined) return;
+        const [cx, cy] = projection(d3.geoCentroid(luckGeo.countries[idx]));
+        if (!Number.isFinite(cx)) return;
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('cx', cx);
+        circle.setAttribute('cy', cy);
+        circle.setAttribute('r', (small ? 3 : 4) + (small ? 6 : 11) * Math.sqrt(row.count / max));
+        circle.setAttribute('class', 'luck-marker' + (row.country === freshCountry ? ' fresh' : ''));
+        const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+        title.textContent = countryName(row.country) + ': ' + row.count.toLocaleString() + ' luck';
+        circle.appendChild(title);
+        svg.appendChild(circle);
+      });
+    }
+
+    let mapRedrawTimer = null;
+    function redrawLuckMaps() {
+      clearTimeout(mapRedrawTimer);
+      mapRedrawTimer = setTimeout(() => {
+        drawLuckMap(document.getElementById('luck-map-big'));
+        if (luckToast.classList.contains('show')) drawLuckMap(document.getElementById('luck-map-mini'));
+      }, 60);
+    }
+
+    // ---------- text ----------
+    function renderLuck() {
+      const mine = getLuckPool();
+      if (worldTotal === null) {
+        luckCount.textContent = '+' + formatLuckCount(mine);
+        luckCount.title = mine.toLocaleString() + ' luck from you';
+      } else {
+        luckCount.textContent = formatLuckCount(worldTotal);
+        luckCount.title = worldTotal.toLocaleString() + ' luck from around the world';
+      }
+
+      const big = document.getElementById('luck-big');
+      const from = document.getElementById('luck-from');
+      const top = document.getElementById('luck-top');
+      const you = document.getElementById('luck-you');
+      const n = worldCountries.length;
+      big.textContent = (worldTotal === null ? mine : worldTotal).toLocaleString();
+      if (worldTotal === null) {
+        from.textContent = 'The world pool is taking a nap. Your luck is saved right here.';
+      } else if (worldTotal === 0) {
+        from.textContent = 'Empty so far. Be the first to send some luck!';
+      } else if (n === 1) {
+        from.textContent = 'All of it from ' + countryName(worldCountries[0].country) + ' so far. Who\u2019s next?';
+      } else {
+        from.textContent = 'Sent from ' + n + ' countries and regions.';
+      }
+      top.innerHTML = '';
+      if (n > 1) {
+        worldCountries.slice(0, 5).forEach(row => {
+          const li = document.createElement('li');
+          const name = document.createElement('span');
+          name.textContent = countryName(row.country);
+          const count = document.createElement('span');
+          count.className = 'luck-top-count';
+          count.textContent = row.count.toLocaleString();
+          li.append(name, count);
+          top.appendChild(li);
+        });
+      }
+      you.textContent = mine > 0 ? 'You\u2019ve sent ' + mine.toLocaleString() + ' so far.' : '';
+
+      const sub = document.getElementById('luck-toast-sub');
+      sub.textContent = worldTotal === null
+        ? 'Saved in this browser.'
+        : worldTotal.toLocaleString() + ' luck in the pool' + (n > 1 ? ', from ' + n + ' countries and regions.' : '.');
+      redrawLuckMaps();
+    }
+
+    function applyWorldStats(data) {
+      if (!data || !Number.isFinite(data.total)) return;
+      worldTotal = data.total + pendingLuck;
+      worldCountries = Array.isArray(data.countries) ? data.countries : [];
+      renderLuck();
+    }
+
+    async function loadWorldLuck() {
+      renderLuck();
+      try {
+        const res = await fetch(LUCK_API, { cache: 'no-store' });
+        applyWorldStats(await res.json());
+      } catch (e) {
+        renderLuck();
+      }
+    }
+
+    async function flushLuck() {
+      luckFlushTimer = null;
+      if (pendingLuck <= 0) return;
+      const n = Math.min(pendingLuck, 20);
+      pendingLuck -= n;
+      try {
+        // text/plain body keeps this a "simple" request (no CORS preflight)
+        const res = await fetch(LUCK_API, { method: 'POST', body: JSON.stringify({ n }) });
+        if (res.status === 429) {
+          // Pool says "slow down": keep these clicks and try again a bit later
+          pendingLuck += n;
+          luckFlushTimer = setTimeout(flushLuck, 5000);
+          return;
+        }
+        const data = await res.json();
+        if (data && data.country) {
+          lastLuckCountry = data.country;
+          freshCountry = data.country;
+          document.getElementById('luck-toast-title').textContent = '+' + n + ' luck from ' + countryName(data.country);
+        }
+        applyWorldStats(data);
+        holdToast();
+      } catch (e) {
+        /* offline: the click still counts in this browser */
+      }
+      if (pendingLuck > 0) luckFlushTimer = setTimeout(flushLuck, 2000);
+    }
+
+    function queueLuck() {
+      pendingLuck += 1;
+      if (worldTotal !== null) worldTotal += 1;
+      if (!luckFlushTimer) luckFlushTimer = setTimeout(flushLuck, 2000);
+    }
+
+    // Send any clicks still waiting when the visitor leaves the page
+    window.addEventListener('pagehide', () => {
+      if (pendingLuck > 0 && navigator.sendBeacon) {
+        navigator.sendBeacon(LUCK_API, JSON.stringify({ n: Math.min(pendingLuck, 20) }));
+        pendingLuck = 0;
+      }
+    });
+
+    // ---------- toast on the right ----------
+    function holdToast() {
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, 4500);
+    }
+
+    function showToast() {
+      luckToast.hidden = false;
+      requestAnimationFrame(() => {
+        luckToast.classList.add('show');
+        ensureLuckGeo().then(() => drawLuckMap(document.getElementById('luck-map-mini')));
+      });
+      holdToast();
+    }
+
+    function hideToast() {
+      luckToast.classList.remove('show');
+    }
+
+    document.getElementById('luck-toast-close').addEventListener('click', hideToast);
+    luckToast.addEventListener('mouseenter', () => clearTimeout(toastTimer));
+    luckToast.addEventListener('mouseleave', holdToast);
+
+    function sendLuck(fromEl) {
+      saveLuckPool(getLuckPool() + 1);
+      queueLuck();
+      const title = document.getElementById('luck-toast-title');
+      title.textContent = lastLuckCountry
+        ? '+1 luck from ' + countryName(lastLuckCountry)
+        : '+1 luck sent';
+      renderLuck();
+      showToast();
 
       luckCounter.classList.remove('bump');
       void luckCounter.offsetWidth;
       luckCounter.classList.add('bump');
 
-      // Create bubble element
       const bubble = document.createElement('div');
       bubble.className = 'luck-bubble';
       bubble.textContent = 'Luck +1';
-      
-      // Position the bubble near the click
-      const rect = luckIcon.getBoundingClientRect();
+      const rect = fromEl.getBoundingClientRect();
       bubble.style.left = (rect.left + rect.width / 2) + 'px';
       bubble.style.top = rect.top + 'px';
-      
-      // Add to body
       document.body.appendChild(bubble);
-      
-      // Remove after animation completes
-      setTimeout(() => {
-        bubble.remove();
-      }, 1500);
-      
-      // Add a little bounce effect to the icon
-      luckIcon.style.transform = 'scale(1.3) rotate(15deg)';
-      setTimeout(() => {
-        luckIcon.style.transform = '';
-      }, 200);
+      setTimeout(() => bubble.remove(), 1500);
+
+      fromEl.style.transform = 'scale(1.3) rotate(15deg)';
+      setTimeout(() => { fromEl.style.transform = ''; }, 200);
+    }
+
+    luckIcon.addEventListener('click', () => sendLuck(luckIcon));
+    document.getElementById('luck-send').addEventListener('click', e => sendLuck(e.currentTarget.querySelector('img')));
+
+    // The counter in the nav takes you to the map
+    luckCounter.addEventListener('click', () => {
+      const target = document.getElementById('luck');
+      const navbarHeight = document.querySelector('.navbar').offsetHeight;
+      window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - navbarHeight - 20, behavior: 'smooth' });
     });
-    
+
+    // Load the map only when its section comes near the screen
+    const luckSection = document.getElementById('luck');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        if (entries.some(e => e.isIntersecting)) {
+          io.disconnect();
+          ensureLuckGeo().then(redrawLuckMaps);
+        }
+      }, { rootMargin: '400px' });
+      io.observe(luckSection);
+    } else {
+      ensureLuckGeo().then(redrawLuckMaps);
+    }
+    window.addEventListener('resize', redrawLuckMaps);
+    document.getElementById('theme-toggle').addEventListener('click', redrawLuckMaps);
+
+    loadWorldLuck();
+
     // Email links: the address is never written out in the HTML (no plain
     // "@" for scrapers); it is assembled only when someone clicks the link
     document.querySelectorAll('.js-email').forEach(link => {
