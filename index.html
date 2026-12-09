@@ -2064,6 +2064,47 @@
       color: #8a9bb0;
     }
 
+
+    /* ---------- Slogan at the top of About Me ---------- */
+    .slogan {
+      margin: 0 0 1.4rem 0;
+    }
+
+    #bio .slogan-main {
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #1d3a56;
+    }
+
+    #bio .slogan-sub {
+      margin-top: 0.3rem;
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: #46607a;
+    }
+
+
+    .slogan .emote {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: inherit;
+      font-weight: 600;
+      color: #2980b9;
+      white-space: nowrap;
+    }
+
+    body.dark-theme #bio .slogan-main {
+      color: #e3f2fd;
+    }
+
+    body.dark-theme #bio .slogan-sub {
+      color: #b8c7d6;
+    }
+
+    body.dark-theme .slogan .emote {
+      color: #64b5f6;
+    }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2174,6 +2215,10 @@
     <!-- About Section -->
     <section id="bio">
       <heading>About Me</heading>
+      <div class="slogan">
+        <p class="slogan-main">AI solves the certain. I chase the uncertain.</p>
+        <p class="slogan-sub">AI for good, AI for humans: right problem, right metric, human needs <span class="emote">→</span> agent goals&nbsp;<span class="emote">:D</span></p>
+      </div>
       <p>
         ​I am currently a Ph.D. student in the <a href="https://www.cit.tum.de/cit/startseite/", target="_blank">School of Computation, Information and Technology</a>, <a href="https://www.tum.de/", target="_blank"> Technical University of Munich</a>, supervised by <a href="https://www.professoren.tum.de/schnabel-julia", target="_blank">Prof. Julia Schnabel</a>. I am funded by the <a href="https://mcml.ai/", target="_blank"> Munich Center for Machine Learning (MCML)</a> and work on medical foundation models in the <a href="https://ai-bay-health.github.io/ai-bay-health-site/" target="_blank">AI-BAY-HEALTH</a> project.
         Previously, I received the M. Eng. degree from <a href="https://english.ucas.ac.cn/", target="_blank">University of the Chinese Academy of Sciences </a>, under the supervison from <a href="https://ieeexplore.ieee.org/author/37403242300", target="_blank">Prof. Ying Hu</a>.
