@@ -4157,9 +4157,9 @@
     function loadGacha() {
       try {
         const g = JSON.parse(localStorage.getItem(luckGachaKey));
-        if (g && typeof g === 'object') return { decks: g.decks || {}, sinceSSR: g.sinceSSR || 0 };
+        if (g && typeof g === 'object') return { decks: g.decks || {}, sinceSSR: g.sinceSSR || 0, last: g.last || null };
       } catch (e) { /* first draw */ }
-      return { decks: {}, sinceSSR: 0 };
+      return { decks: {}, sinceSSR: 0, last: null };
     }
 
     function shuffledIndices(n) {
@@ -4189,17 +4189,25 @@
       if (!deck.length) deck = shuffledIndices(tier.lines.length);
       const text = tier.lines[deck.pop()];
       gacha.decks[tier.key] = deck;
-      try { localStorage.setItem(luckGachaKey, JSON.stringify(gacha)); } catch (e) { /* private mode */ }
 
       let item;
       do { item = Math.floor(Math.random() * LUCK_ITEMS.length); } while (item === lastLuckItem);
       lastLuckItem = item;
       const itemText = 'Lucky item: ' + LUCK_ITEMS[item];
 
+      // The stick stays on the card after a reload, until the next tap
+      gacha.last = { key: tier.key, text, item: itemText };
+      try { localStorage.setItem(luckGachaKey, JSON.stringify(gacha)); } catch (e) { /* private mode */ }
+      showFortune(tier, text, itemText, true);
+    }
+
+    // Puts a stick on the card and in the toast. fresh: just drawn, so it flips and sparkles.
+    function showFortune(tier, text, itemText, fresh) {
       const card = document.getElementById('luck-fortune');
       card.classList.remove('tier-n', 'tier-r', 'tier-sr', 'tier-ssr', 'draw');
       void card.offsetWidth;
-      card.classList.add('tier-' + tier.key, 'draw');
+      card.classList.add('tier-' + tier.key);
+      if (fresh) card.classList.add('draw');
       const seal = document.getElementById('luck-fortune-seal');
       seal.textContent = tier.seal;
       seal.title = tier.seal + '签 (' + tier.pinyin + '): ' + tier.name.toLowerCase();
@@ -4223,6 +4231,7 @@
       toastText.textContent = tier.stars + ' ' + tier.name + ': ' + text;
       toastFortune.append(toastSeal, toastText);
 
+      if (!fresh) return;
       // SR sparks burst around whichever slip is in view: the card, or the toast
       if (tier.key === 'sr') srBurst(mapIsOnScreen(card) ? card : luckToast);
       if (tier.key === 'ssr') ssrReveal(tier, text, itemText);
@@ -4464,6 +4473,11 @@
     document.getElementById('theme-toggle').addEventListener('click', redrawLuckMaps);
 
     loadWorldLuck();
+
+    // Show the stick from the last visit, quietly
+    const lastSlip = loadGacha().last;
+    const lastTier = lastSlip && LUCK_TIERS.find(t => t.key === lastSlip.key);
+    if (lastTier && lastSlip.text) showFortune(lastTier, lastSlip.text, lastSlip.item || '', false);
 
     // Email links: the address is never written out in the HTML (no plain
     // "@" for scrapers); it is assembled only when someone clicks the link
