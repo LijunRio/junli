@@ -260,7 +260,7 @@
       aspect-ratio: 2 / 1;
     }
 
-    /* ---------- Luck from the Earth section ---------- */
+    /* ---------- Luck Map section ---------- */
     .main-content .luck-intro {
       margin: 0 0 1rem 0;
       color: #6b7f93;
@@ -402,6 +402,410 @@
       color: #8094a8;
     }
 
+    .main-content .luck-from:empty,
+    .luck-top:empty {
+      display: none;
+    }
+
+    /* ---------- Fortune slip: every tap of the cat draws one ---------- */
+    .luck-fortune {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      margin-top: 0.9rem;
+      padding: 0.7rem 0.8rem;
+      border: 1px dashed rgba(199, 125, 10, 0.45);
+      border-radius: 10px;
+      background: #fffdf7;
+      transform-origin: center top;
+    }
+
+    .luck-fortune.draw {
+      animation: fortuneDraw 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    }
+
+    @keyframes fortuneDraw {
+      0% { transform: rotateX(80deg); opacity: 0.2; }
+      100% { transform: rotateX(0); opacity: 1; }
+    }
+
+    .luck-fortune-seal {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2rem;
+      height: 2rem;
+      padding: 0 0.25rem;
+      border-radius: 6px;
+      background: #b0bcc8;
+      color: #fff;
+      font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      transform: rotate(-6deg);
+    }
+
+    /* Four tiers: n 中平, r 小吉, sr 中吉, ssr 大吉 */
+    .luck-fortune.tier-n .luck-fortune-seal { background: #6f9bb5; }
+    .luck-fortune.tier-r .luck-fortune-seal { background: #d64545; }
+    .luck-fortune.tier-sr .luck-fortune-seal { background: linear-gradient(135deg, #a874f0, #6c3fc4); }
+    .luck-fortune.tier-ssr .luck-fortune-seal { background: linear-gradient(135deg, #ffd86b, #d4900f); }
+
+    .luck-fortune.tier-sr {
+      position: relative;
+      overflow: hidden;
+      border-style: solid;
+      border-color: #b48ef0;
+      background: #faf6ff;
+    }
+
+    /* SR: a band of light sweeps across the slip */
+    .luck-fortune.tier-sr::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.85) 50%, transparent 70%);
+      transform: translateX(-120%);
+      animation: srShine 1.1s ease-out 0.25s;
+      pointer-events: none;
+    }
+
+    @keyframes srShine {
+      to { transform: translateX(120%); }
+    }
+
+    .luck-fortune.tier-ssr {
+      border-style: solid;
+      border-color: #f0b93a;
+      background: linear-gradient(135deg, #fff8e1, #ffefc2);
+      box-shadow: 0 0 0 3px rgba(246, 196, 83, 0.22), 0 6px 18px rgba(212, 144, 15, 0.18);
+    }
+
+    .luck-fortune-body p {
+      margin: 0;
+    }
+
+    .main-content .luck-fortune-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #b0761a;
+    }
+
+    .luck-tier-badge {
+      display: inline-block;
+      margin-right: 0.15rem;
+      padding: 0 0.3rem;
+      border-radius: 4px;
+      background: #6f9bb5;
+      color: #fff;
+      font-size: 0.66rem;
+      letter-spacing: 0.04em;
+    }
+
+    .tier-r .luck-tier-badge { background: #d64545; }
+    .tier-sr .luck-tier-badge { background: #8a5ad8; }
+    .tier-ssr .luck-tier-badge { background: linear-gradient(90deg, #e9a21a, #ffcf4d, #e9a21a); color: #4a2d00; }
+    .tier-sr .luck-fortune-label { color: #7a4cc9; }
+
+    .main-content .luck-fortune-item {
+      margin-top: 0.3rem;
+      font-size: 0.78rem;
+      color: #8094a8;
+    }
+
+    .main-content .luck-fortune-item:empty {
+      display: none;
+    }
+
+    .sr-spark {
+      position: fixed;
+      z-index: 1100;
+      width: 6px;
+      height: 6px;
+      margin: -3px 0 0 -3px;
+      border-radius: 50%;
+      background: #c9a6ff;
+      box-shadow: 0 0 8px 2px rgba(168, 116, 240, 0.7);
+      pointer-events: none;
+      animation: srSpark 0.85s ease-out forwards;
+    }
+
+    @keyframes srSpark {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
+    }
+
+    /* ---------- SSR reveal ---------- */
+    .ssr-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: radial-gradient(circle at center, rgba(60, 38, 0, 0.82) 0%, rgba(8, 10, 22, 0.94) 70%);
+      cursor: pointer;
+      animation: ssrFadeIn 0.35s ease-out;
+    }
+
+    .ssr-overlay.closing {
+      animation: ssrFadeOut 0.4s ease-in forwards;
+    }
+
+    @keyframes ssrFadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes ssrFadeOut { to { opacity: 0; } }
+
+    .ssr-rays {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 180vmax;
+      height: 180vmax;
+      margin: -90vmax 0 0 -90vmax;
+      background: repeating-conic-gradient(from 0deg, rgba(255, 216, 107, 0.22) 0deg 6deg, transparent 6deg 18deg);
+      -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 55%);
+      mask-image: radial-gradient(circle, #000 0%, transparent 55%);
+      opacity: 0;
+      animation: ssrRaysIn 0.6s ease-out 0.3s forwards, ssrSpin 14s linear infinite;
+    }
+
+    @keyframes ssrRaysIn { to { opacity: 1; } }
+    @keyframes ssrSpin { to { transform: rotate(360deg); } }
+
+    .ssr-flash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, #fffbe8 0%, rgba(255, 216, 107, 0.6) 25%, transparent 60%);
+      opacity: 0;
+      animation: ssrFlash 0.9s ease-out 0.2s;
+      pointer-events: none;
+    }
+
+    @keyframes ssrFlash {
+      0% { opacity: 0; transform: scale(0.3); }
+      25% { opacity: 1; }
+      100% { opacity: 0; transform: scale(1.6); }
+    }
+
+    .ssr-card {
+      position: relative;
+      width: min(340px, 84vw);
+      padding: 1.6rem 1.4rem 1.2rem;
+      border-radius: 18px;
+      background: linear-gradient(160deg, #fffaf0 0%, #ffe9b0 100%);
+      box-shadow: 0 0 0 2px #f0b93a, 0 0 40px 8px rgba(255, 196, 64, 0.55), 0 24px 60px rgba(0, 0, 0, 0.45);
+      text-align: center;
+      transform: scale(0.15) rotateY(180deg);
+      opacity: 0;
+      animation: ssrCardIn 0.75s cubic-bezier(0.2, 1.4, 0.4, 1) 0.35s forwards, ssrShake 0.35s ease-in-out 1.05s;
+    }
+
+    @keyframes ssrCardIn {
+      to { transform: scale(1) rotateY(0); opacity: 1; }
+    }
+
+    @keyframes ssrShake {
+      0%, 100% { translate: 0 0; }
+      25% { translate: -6px 3px; }
+      50% { translate: 5px -4px; }
+      75% { translate: -3px 2px; }
+    }
+
+    .ssr-card p {
+      margin: 0;
+    }
+
+    .ssr-badge {
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: 0.25em;
+      background: linear-gradient(90deg, #a35f00, #e39b00, #ffd24d, #e39b00, #a35f00);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: ssrGleam 2s linear infinite;
+    }
+
+    @keyframes ssrGleam {
+      to { background-position: -200% 0; }
+    }
+
+    .ssr-seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0.7rem auto 0.4rem;
+      padding: 0.35rem 0.8rem;
+      border: 3px solid #b3261e;
+      border-radius: 10px;
+      color: #b3261e;
+      font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+      font-size: 2.6rem;
+      font-weight: 900;
+      line-height: 1;
+      transform: rotate(-8deg) scale(3);
+      opacity: 0;
+      animation: ssrStamp 0.3s cubic-bezier(0.5, 0, 0.75, 0) 0.85s forwards;
+    }
+
+    @keyframes ssrStamp {
+      to { transform: rotate(-8deg) scale(1); opacity: 0.92; }
+    }
+
+    .ssr-name {
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #a86a00;
+    }
+
+    .ssr-rarity {
+      margin-top: 0.1rem !important;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #b08a40;
+    }
+
+    .ssr-text {
+      margin-top: 0.6rem !important;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #3a2600;
+    }
+
+    .ssr-item {
+      margin-top: 0.5rem !important;
+      font-size: 0.82rem;
+      color: #8a6a2e;
+    }
+
+    .ssr-hint {
+      margin-top: 1rem !important;
+      font-size: 0.72rem;
+      color: #b09060;
+      opacity: 0;
+      animation: ssrFadeIn 0.4s ease-out 1.8s forwards;
+    }
+
+    .ssr-confetti {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 8px;
+      height: 12px;
+      margin: -6px 0 0 -4px;
+      border-radius: 2px;
+      pointer-events: none;
+      animation: ssrConfetti 1.6s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+    }
+
+    @keyframes ssrConfetti {
+      0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+      80% { opacity: 1; }
+      100% { transform: translate(var(--dx), calc(var(--dy) + 120px)) rotate(var(--rot)); opacity: 0; }
+    }
+
+    /* Visitors who ask for less motion get the slip without the show */
+    .ssr-overlay.calm .ssr-rays,
+    .ssr-overlay.calm .ssr-flash { display: none; }
+    .ssr-overlay.calm .ssr-card,
+    .ssr-overlay.calm .ssr-seal,
+    .ssr-overlay.calm .ssr-hint {
+      animation: none;
+      transform: none;
+      opacity: 1;
+    }
+    .ssr-overlay.calm .ssr-seal { transform: rotate(-8deg); }
+
+    .main-content .luck-fortune-text {
+      margin-top: 0.15rem;
+      font-size: 0.92rem;
+      line-height: 1.4;
+      color: #2c3e50;
+    }
+
+    .luck-toast .luck-toast-fortune {
+      margin-top: 0.45rem;
+      font-size: 0.86rem;
+      font-style: italic;
+      line-height: 1.4;
+      color: #8a5a00;
+    }
+
+    .luck-toast .luck-toast-fortune:empty {
+      display: none;
+    }
+
+    .luck-toast .luck-toast-fortune {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.45rem;
+    }
+
+    .luck-toast-seal {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.5rem;
+      height: 1.5rem;
+      padding: 0 0.2rem;
+      border-radius: 5px;
+      background: #6f9bb5;
+      color: #fff;
+      font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+      font-size: 0.8rem;
+      font-style: normal;
+      font-weight: 700;
+      transform: rotate(-6deg);
+    }
+
+    .luck-toast-fortune.tier-r .luck-toast-seal { background: #d64545; }
+    .luck-toast-fortune.tier-sr .luck-toast-seal { background: linear-gradient(135deg, #a874f0, #6c3fc4); }
+    .luck-toast-fortune.tier-ssr .luck-toast-seal { background: linear-gradient(135deg, #ffd86b, #d4900f); }
+
+    /* ---------- Luck flying from the cat to the map ---------- */
+    .luck-spark {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 1100;
+      width: 9px;
+      height: 9px;
+      margin: -4.5px 0 0 -4.5px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff6c8 0%, #f6c453 45%, rgba(243, 156, 18, 0) 75%);
+      box-shadow: 0 0 10px 3px rgba(246, 196, 83, 0.65);
+      pointer-events: none;
+    }
+
+    .luck-ripple {
+      position: fixed;
+      z-index: 1100;
+      width: 12px;
+      height: 12px;
+      margin: -6px 0 0 -6px;
+      border: 2px solid #f39c12;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: luckRipple 0.9s ease-out forwards;
+    }
+
+    @keyframes luckRipple {
+      0% { transform: scale(0.4); opacity: 1; }
+      100% { transform: scale(4.5); opacity: 0; }
+    }
+
     @media (max-width: 760px) {
       .luck-board {
         grid-template-columns: 1fr;
@@ -439,6 +843,34 @@
     body.dark-theme .luck-send {
       background: rgba(82, 63, 0, 0.38);
       border-color: rgba(255, 215, 0, 0.45);
+      color: #ffd86b;
+    }
+
+    body.dark-theme .luck-fortune {
+      background: rgba(82, 63, 0, 0.18);
+      border-color: rgba(255, 215, 0, 0.35);
+    }
+
+    body.dark-theme .luck-fortune.tier-sr {
+      background: rgba(90, 50, 150, 0.25);
+      border-color: #9a6ee0;
+    }
+
+    body.dark-theme .luck-fortune.tier-ssr {
+      background: rgba(120, 90, 0, 0.35);
+      border-color: #f0b93a;
+    }
+
+    body.dark-theme .luck-fortune.tier-sr::after {
+      background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.25) 50%, transparent 70%);
+    }
+
+    body.dark-theme .main-content .luck-fortune-text {
+      color: #e3f2fd;
+    }
+
+    body.dark-theme .main-content .luck-fortune-label,
+    body.dark-theme .luck-toast .luck-toast-fortune {
       color: #ffd86b;
     }
 
@@ -2424,6 +2856,7 @@
   <div class="luck-toast" id="luck-toast" role="status" aria-live="polite" hidden>
     <button type="button" class="luck-toast-close" id="luck-toast-close" aria-label="Close">&times;</button>
     <p class="luck-toast-title" id="luck-toast-title">+1 luck sent</p>
+    <p class="luck-toast-fortune" id="luck-toast-fortune"></p>
     <div class="luck-map luck-map-mini" id="luck-map-mini"></div>
     <p class="luck-toast-sub" id="luck-toast-sub"></p>
   </div>
@@ -3124,9 +3557,9 @@
       </div>
     </section>
 
-    <!-- Luck from the Earth: shared luck pool on a dotted world map -->
+    <!-- Luck Map: shared luck pool on a dotted world map -->
     <section id="luck">
-      <heading>Luck from the Earth</heading>
+      <heading>Luck Map</heading>
       <p class="luck-intro">Tap the lucky cat to add yours. Every tap lands on the map.</p>
       <div class="luck-board">
         <div class="luck-map luck-map-big" id="luck-map-big" aria-label="World map of where the luck comes from"></div>
@@ -3135,6 +3568,14 @@
           <p class="luck-big-label">luck in the pool</p>
           <p class="luck-from" id="luck-from"></p>
           <ol class="luck-top" id="luck-top"></ol>
+          <div class="luck-fortune" id="luck-fortune" aria-live="polite">
+            <span class="luck-fortune-seal" id="luck-fortune-seal" aria-hidden="true">籤</span>
+            <div class="luck-fortune-body">
+              <p class="luck-fortune-label" id="luck-fortune-label">Fortune stick</p>
+              <p class="luck-fortune-text" id="luck-fortune-text">Tap the cat. It knocks its wooden fish, and a fortune stick falls out, as at a Chinese temple. Some are rarer than others.</p>
+              <p class="luck-fortune-item" id="luck-fortune-item"></p>
+            </div>
+          </div>
           <button type="button" class="luck-send" id="luck-send"><img src="images/icons/luck.gif" alt="">Send luck</button>
           <p class="luck-you" id="luck-you"></p>
         </div>
@@ -3217,22 +3658,46 @@
     });
     
     // Luck Pool: everyone's clicks go into one shared pool (a small Cloudflare
-    // Worker counts them per country, see luck-worker/). This browser also
-    // remembers its own clicks and falls back to them if the pool is offline.
+    // Worker counts them per country, see luck-worker/). This browser keeps
+    // three things: the luck the pool has confirmed from it, the clicks not
+    // yet sent, and the last world numbers it saw (shown at once on reload).
     const LUCK_API = 'https://luck-pool.luck-worker.workers.dev/luck';
+    // On a local preview (localhost, a file) taps never reach the real pool:
+    // the pool is read as usual, but sending luck is only pretended.
+    const LUCK_LOCAL = /^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname);
+
+    function fakeLuckPost(n) {
+      const country = lastLuckCountry || 'DE';
+      const base = worldTotal === null ? 0 : worldTotal - pendingLuck;
+      const rows = worldCountries.map(r => ({ ...r }));
+      const row = rows.find(r => r.country === country);
+      if (row) row.count += n; else rows.push({ country, count: n });
+      rows.sort((a, b) => b.count - a.count);
+      return new Response(JSON.stringify({ added: n, country, total: base + n, countries: rows }), { status: 200 });
+    }
     const luckIcon = document.getElementById('luck-icon');
     const luckCount = document.getElementById('luck-count');
     const luckCounter = document.getElementById('luck-counter');
     const luckToast = document.getElementById('luck-toast');
-    const luckStorageKey = 'junliLuckPool';
+    // v2 keys: the old 'junliLuckPool' also counted clicks from before the
+    // shared pool existed, so it no longer matched the pool and is dropped.
+    const luckSentKey = 'junliLuckSent_v2';
+    const luckPendingKey = 'junliLuckPending_v2';
+    const luckWorldKey = 'junliLuckWorld_v2';
+    const luckCountryKey = 'junliLuckCountry_v2'; // only a two-letter country code
+    try { localStorage.removeItem('junliLuckPool'); } catch (e) { /* private mode */ }
     const luckRegions = (() => {
       try { return new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) { return null; }
     })();
-    let worldTotal = null;      // null until the shared pool has answered
+    let worldTotal = null;      // null until the pool (or the saved copy) has answered
     let worldCountries = [];
-    let pendingLuck = 0;        // clicks not yet sent to the pool
+    let luckLoading = true;     // true until the first answer from the pool
+    let pendingLuck = 0;        // clicks not yet confirmed by the pool
     let luckFlushTimer = null;
-    let lastLuckCountry = null; // where this visitor's luck lands, once known
+    let luckInFlight = false;
+    let lastLuckCountry = (() => { // where this visitor's luck lands, once known
+      try { return localStorage.getItem('junliLuckCountry_v2'); } catch (e) { return null; }
+    })();
     let toastTimer = null;
 
     function formatLuckCount(value) {
@@ -3244,17 +3709,44 @@
       return String(value);
     }
 
-    function getLuckPool() {
+    function readLuckNumber(key) {
       try {
-        const savedValue = Number.parseInt(localStorage.getItem(luckStorageKey), 10);
+        const savedValue = Number.parseInt(localStorage.getItem(key), 10);
         return Number.isFinite(savedValue) && savedValue > 0 ? savedValue : 0;
       } catch (e) {
         return 0;
       }
     }
 
-    function saveLuckPool(value) {
-      try { localStorage.setItem(luckStorageKey, String(value)); } catch (e) { /* private mode */ }
+    function writeLuck(key, value) {
+      try { localStorage.setItem(key, String(value)); } catch (e) { /* private mode */ }
+    }
+
+    // Luck from this browser that the pool has confirmed
+    function getSentLuck() {
+      return readLuckNumber(luckSentKey);
+    }
+
+    function addSentLuck(n) {
+      writeLuck(luckSentKey, getSentLuck() + n);
+    }
+
+    function savePendingLuck() {
+      writeLuck(luckPendingKey, pendingLuck);
+    }
+
+    function saveWorldStats(data) {
+      writeLuck(luckWorldKey, JSON.stringify({ total: data.total, countries: worldCountries }));
+    }
+
+    function loadSavedWorldStats() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(luckWorldKey));
+        if (saved && Number.isFinite(saved.total)) {
+          worldTotal = saved.total + pendingLuck;
+          worldCountries = Array.isArray(saved.countries) ? saved.countries : [];
+        }
+      } catch (e) { /* nothing saved yet */ }
     }
 
     function countryName(code) {
@@ -3303,6 +3795,9 @@
       const dark = document.body.classList.contains('dark-theme');
       const projection = d3.geoNaturalEarth1()
         .fitExtent([[2, 2], [W - 2, H - 2]], { type: 'FeatureCollection', features: luckGeo.countries });
+      // Kept so the flying luck knows where each country sits on this map
+      host._luckProjection = projection;
+      host._luckSize = [W, H];
 
       // Paint each country in its own colour on a hidden canvas, then sample a dot grid
       const pick = document.createElement('canvas');
@@ -3401,10 +3896,15 @@
 
     // ---------- text ----------
     function renderLuck() {
-      const mine = getLuckPool();
-      if (worldTotal === null) {
-        luckCount.textContent = '+' + formatLuckCount(mine);
-        luckCount.title = mine.toLocaleString() + ' luck from you';
+      const mine = getSentLuck();
+      const waiting = worldTotal === null && luckLoading;
+      if (waiting) {
+        // First visit, pool not answered yet: show nothing rather than a wrong number
+        luckCount.textContent = '…';
+        luckCount.title = 'Loading the world pool';
+      } else if (worldTotal === null) {
+        luckCount.textContent = '+' + formatLuckCount(mine + pendingLuck);
+        luckCount.title = (mine + pendingLuck).toLocaleString() + ' luck from you';
       } else {
         luckCount.textContent = formatLuckCount(worldTotal);
         luckCount.title = worldTotal.toLocaleString() + ' luck from around the world';
@@ -3414,95 +3914,114 @@
       const from = document.getElementById('luck-from');
       const top = document.getElementById('luck-top');
       const you = document.getElementById('luck-you');
-      const n = worldCountries.length;
-      big.textContent = (worldTotal === null ? mine : worldTotal).toLocaleString();
-      if (worldTotal === null) {
-        from.textContent = 'The world pool is taking a nap. Your luck is saved right here.';
-      } else if (worldTotal === 0) {
-        from.textContent = 'Empty so far. Be the first to send some luck!';
-      } else if (n === 1) {
-        from.textContent = 'All of it from ' + countryName(worldCountries[0].country) + ' so far. Who\u2019s next?';
-      } else {
-        from.textContent = 'Sent from ' + n + ' countries and regions.';
-      }
+      big.textContent = waiting ? '…' : (worldTotal === null ? mine + pendingLuck : worldTotal).toLocaleString();
+      // No line about where the luck comes from: the map already shows it.
+      // Only say something when the pool cannot be reached.
+      from.textContent = (!waiting && worldTotal === null)
+        ? 'The world pool is taking a nap. Your luck is saved right here.'
+        : '';
+      // The top-countries list is no longer shown: hovering the map gives each country's count
       top.innerHTML = '';
-      if (n > 1) {
-        worldCountries.slice(0, 5).forEach(row => {
-          const li = document.createElement('li');
-          const name = document.createElement('span');
-          name.textContent = countryName(row.country);
-          const count = document.createElement('span');
-          count.className = 'luck-top-count';
-          count.textContent = row.count.toLocaleString();
-          li.append(name, count);
-          top.appendChild(li);
-        });
-      }
       you.textContent = mine > 0 ? 'You\u2019ve sent ' + mine.toLocaleString() + ' so far.' : '';
 
       const sub = document.getElementById('luck-toast-sub');
       sub.textContent = worldTotal === null
-        ? 'Saved in this browser.'
-        : worldTotal.toLocaleString() + ' luck in the pool' + (n > 1 ? ', from ' + n + ' countries and regions.' : '.');
+        ? (waiting ? '' : 'Saved in this browser. It will join the pool later.')
+        : worldTotal.toLocaleString() + ' luck in the pool.';
       redrawLuckMaps();
     }
 
     function applyWorldStats(data) {
       if (!data || !Number.isFinite(data.total)) return;
+      luckLoading = false;
       worldTotal = data.total + pendingLuck;
       worldCountries = Array.isArray(data.countries) ? data.countries : [];
+      saveWorldStats(data);
       renderLuck();
     }
 
+    function scheduleFlush(delay) {
+      if (!luckFlushTimer) luckFlushTimer = setTimeout(flushLuck, delay);
+    }
+
     async function loadWorldLuck() {
+      // Clicks left over from an earlier visit, and the last world numbers seen,
+      // so a reload shows the pool right away instead of a stale local count
+      pendingLuck = readLuckNumber(luckPendingKey);
+      loadSavedWorldStats();
       renderLuck();
       try {
         const res = await fetch(LUCK_API, { cache: 'no-store' });
         applyWorldStats(await res.json());
       } catch (e) {
+        luckLoading = false;
         renderLuck();
       }
+      if (pendingLuck > 0) scheduleFlush(1000);
     }
 
     async function flushLuck() {
       luckFlushTimer = null;
-      if (pendingLuck <= 0) return;
+      if (pendingLuck <= 0 || luckInFlight) return;
       const n = Math.min(pendingLuck, 20);
-      pendingLuck -= n;
+      luckInFlight = n;
       try {
         // text/plain body keeps this a "simple" request (no CORS preflight)
-        const res = await fetch(LUCK_API, { method: 'POST', body: JSON.stringify({ n }) });
+        const res = LUCK_LOCAL
+          ? fakeLuckPost(n)
+          : await fetch(LUCK_API, { method: 'POST', body: JSON.stringify({ n }), keepalive: true });
         if (res.status === 429) {
           // Pool says "slow down": keep these clicks and try again a bit later
-          pendingLuck += n;
-          luckFlushTimer = setTimeout(flushLuck, 5000);
+          luckInFlight = false;
+          releaseWaitingFlight();
+          scheduleFlush(5000);
           return;
         }
         const data = await res.json();
+        // Only luck the pool confirmed leaves the queue and counts as sent
+        const added = data && Number.isFinite(data.added) ? data.added : 0;
+        pendingLuck = Math.max(0, pendingLuck - added);
+        savePendingLuck();
+        addSentLuck(added);
         if (data && data.country) {
           lastLuckCountry = data.country;
           freshCountry = data.country;
-          document.getElementById('luck-toast-title').textContent = '+' + n + ' luck from ' + countryName(data.country);
+          try { localStorage.setItem(luckCountryKey, data.country); } catch (e) { /* private mode */ }
+          document.getElementById('luck-toast-title').textContent = '+' + added + ' luck from ' + countryName(data.country);
         }
+        luckInFlight = false;
         applyWorldStats(data);
         holdToast();
+        // First tap ever: the flight waited until the pool said which country this is
+        releaseWaitingFlight();
       } catch (e) {
-        /* offline: the click still counts in this browser */
+        // Offline: the clicks stay queued in this browser and are sent later
+        luckInFlight = false;
+        releaseWaitingFlight();
+        scheduleFlush(15000);
+        return;
       }
-      if (pendingLuck > 0) luckFlushTimer = setTimeout(flushLuck, 2000);
+      if (pendingLuck > 0) scheduleFlush(2000);
     }
 
     function queueLuck() {
       pendingLuck += 1;
+      savePendingLuck();
       if (worldTotal !== null) worldTotal += 1;
-      if (!luckFlushTimer) luckFlushTimer = setTimeout(flushLuck, 2000);
+      scheduleFlush(2000);
     }
 
-    // Send any clicks still waiting when the visitor leaves the page
+    // When the visitor leaves, send what is still queued (up to the pool's
+    // limit of 20 per request). Anything left stays saved for the next visit.
     window.addEventListener('pagehide', () => {
-      if (pendingLuck > 0 && navigator.sendBeacon) {
-        navigator.sendBeacon(LUCK_API, JSON.stringify({ n: Math.min(pendingLuck, 20) }));
-        pendingLuck = 0;
+      const waiting = pendingLuck - (luckInFlight || 0);
+      if (waiting > 0 && navigator.sendBeacon && !LUCK_LOCAL) {
+        const n = Math.min(waiting, 20);
+        if (navigator.sendBeacon(LUCK_API, JSON.stringify({ n }))) {
+          pendingLuck -= n;
+          savePendingLuck();
+          addSentLuck(n);
+        }
       }
     });
 
@@ -3529,15 +4048,377 @@
     luckToast.addEventListener('mouseenter', () => clearTimeout(toastTimer));
     luckToast.addEventListener('mouseleave', holdToast);
 
+    // ---------- fortune stick (求签): a small gacha with four tiers ----------
+    // Ranks as on Chinese temple lots: ★ 中平 / ★★ 小吉 / ★★★ 中吉 / ★★★★ 大吉 (as in 大吉大利).
+    // 下签 is left out on purpose: nobody should get bad luck from a homepage.
+    // Each tier keeps its own shuffled deck,
+    // so a line only comes back after every line of that tier has been drawn.
+    const LUCK_TIERS = [
+      { key: 'ssr', rate: 0.03, odds: '1 in 33', seal: '大吉', pinyin: 'dàjí qiān', stars: '★★★★', name: 'Great fortune', lines: [
+        "Accepted. All three reviewers. No revisions.",
+        "Best paper award. The cat would like to be in the acknowledgments.",
+        "Oral talk, full room, and the clicker works the whole time.",
+        "A stranger reproduces your results on the first try and writes to say thanks.",
+        "The job you actually want sends you an offer.",
+        "Every experiment this week runs green. Frame the dashboard.",
+        "The camera-ready, the visa and the hotel all sort themselves out by Friday.",
+        "A full week of vacation, and not one email.",
+        "Your idea becomes somebody's favorite paper.",
+        "Today the universe is on your side. The cat checked twice."
+      ] },
+      { key: 'sr', rate: 0.12, odds: '1 in 8', seal: '中吉', pinyin: 'zhōngjí qiān', stars: '★★★', name: 'Good fortune', lines: [
+        "Someone cites your paper this week and spells your name right.",
+        "Every run in the sweep converges. Even the weird config.",
+        "Your rebuttal is so polite that Reviewer 2 raises the score.",
+        "The dataset you need is public, and the README is accurate.",
+        "Your talk ends five minutes early and gets three good questions.",
+        "A reviewer writes: \"I learned something from this paper.\"",
+        "Your pull request gets merged without a single comment.",
+        "Somebody is proud of you and is about to say it out loud.",
+        "Two weeks of failed runs turn into one clean ablation table.",
+        "The hotel next to the venue still has rooms. At the student rate.",
+        "Your weekend stays a weekend. Nobody emails you.",
+        "You beat the baseline by a margin nobody can argue with.",
+        "Your figure gets screenshotted and shared without you asking.",
+        "A professor asks if they can put your slide in their lecture.",
+        "You fix a bug that was never yours, and someone notices."
+      ] },
+      { key: 'r', rate: 0.30, odds: '', seal: '小吉', pinyin: 'xiǎojí qiān', stars: '★★', name: 'Mild fortune', lines: [
+        "Reviewer 2 had a good breakfast.",
+        "Your experiment finishes overnight and nothing crashed. Check twice anyway.",
+        "The GPU you need is free. Grab it before anyone notices.",
+        "LaTeX puts your figure exactly where you wanted it.",
+        "Your code from last year still runs. Nobody knows why, including you.",
+        "The deadline moves by a week. Act surprised.",
+        "A coffee chat turns into a collaboration.",
+        "You finally remember what tmp_final_v2 was for.",
+        "Your git push goes through. No merge conflicts, no drama.",
+        "Someone stars your repo and actually reads the README.",
+        "Your advisor replies within the hour, with a thumbs up.",
+        "The slides open on the conference laptop, fonts and all.",
+        "Today you write one paragraph you are proud of. One is plenty.",
+        "A stranger at your poster asks the exact question you prepared for.",
+        "The meeting could have been an email, and today it is.",
+        "An old friend is about to message you.",
+        "The sun is out in Munich. Go outside, the code will wait.",
+        "A package arrives that you forgot you ordered. A gift from past you.",
+        "Your loss curve is boring in the best possible way.",
+        "The proof makes sense on the first read. Remember this feeling.",
+        "Ctrl+Z goes back exactly as far as you need.",
+        "Someone you admire follows you back.",
+        "An idea you dropped last year comes back, and this time it works.",
+        "Your next nap is exactly the right length.",
+        "The visa office picks up the phone."
+      ] },
+      { key: 'n', rate: 0.55, odds: '', seal: '中平', pinyin: 'zhōngpíng qiān', stars: '★', name: 'Steady fortune', lines: [
+        "The tram shows up just as you reach the stop.",
+        "Your coffee is the right temperature on the first sip.",
+        "You find two euros in last winter's coat.",
+        "The queue you pick turns out to be the fast one.",
+        "Today the weather app is telling the truth.",
+        "Your phone hits 1% right as you reach a charger.",
+        "The song stuck in your head today is a good one.",
+        "You remember why you walked into the room.",
+        "The USB plug goes in the right way on the first try.",
+        "Somebody holds the door for you. Hold one back.",
+        "Your plant has forgiven you for last week.",
+        "The printer works. Do not ask it any questions.",
+        "You finally find the other sock.",
+        "Someone laughs at your joke in the meeting. Out loud.",
+        "The last pretzel at the bakery has your name on it.",
+        "Your inbox has fewer emails than you feared.",
+        "A pigeon looks at you with respect.",
+        "You catch the typo before you hit send.",
+        "The conda environment solves before your tea gets cold.",
+        "The paper you were looking for is open access.",
+        "Your shuffle playlist reads your mind three songs in a row.",
+        "The bug was a missing comma. Annoying, but quick.",
+        "Nobody books a meeting at 8 a.m. today.",
+        "You and your umbrella show up on the same rainy day.",
+        "You get the window seat on the train.",
+        "A small, quiet win today. Count it.",
+        "Drink some water. The cat insists.",
+        "The cat has looked into your future. It contains a nap."
+      ] }
+    ];
+    const LUCK_ITEMS = [
+      'a rubber duck', 'the good pen', 'warm socks', 'a window seat', 'dark chocolate',
+      'a fresh notebook', 'your favorite mug', 'a Bavarian pretzel', 'noise-cancelling headphones',
+      'a whiteboard marker that still works', 'a USB-C cable that actually charges', 'a houseplant',
+      'a cozy hoodie', 'sticky notes', 'an old conference T-shirt', 'green tea', 'a paper map',
+      'a bike bell', 'sunglasses', 'a long scarf', 'clean glasses', 'a library card',
+      'a postcard from a friend', 'a spare umbrella', 'a second monitor', 'an oat milk latte',
+      'a mechanical keyboard', 'random seed 42', 'a printed paper full of notes', 'a short nap'
+    ];
+    const LUCK_PITY = 50;          // an SSR is guaranteed by the 50th draw without one
+    const luckGachaKey = 'junliLuckGacha_v2';
+    let lastLuckItem = -1;
+
+    function loadGacha() {
+      try {
+        const g = JSON.parse(localStorage.getItem(luckGachaKey));
+        if (g && typeof g === 'object') return { decks: g.decks || {}, sinceSSR: g.sinceSSR || 0 };
+      } catch (e) { /* first draw */ }
+      return { decks: {}, sinceSSR: 0 };
+    }
+
+    function shuffledIndices(n) {
+      const a = Array.from({ length: n }, (_, i) => i);
+      for (let i = n - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function pickTier(gacha) {
+      if (gacha.sinceSSR >= LUCK_PITY - 1) return LUCK_TIERS[0];
+      let roll = Math.random();
+      for (const tier of LUCK_TIERS) {
+        if (roll < tier.rate) return tier;
+        roll -= tier.rate;
+      }
+      return LUCK_TIERS[LUCK_TIERS.length - 1];
+    }
+
+    function drawFortune() {
+      const gacha = loadGacha();
+      const tier = pickTier(gacha);
+      gacha.sinceSSR = tier.key === 'ssr' ? 0 : gacha.sinceSSR + 1;
+      let deck = (gacha.decks[tier.key] || []).filter(i => i < tier.lines.length);
+      if (!deck.length) deck = shuffledIndices(tier.lines.length);
+      const text = tier.lines[deck.pop()];
+      gacha.decks[tier.key] = deck;
+      try { localStorage.setItem(luckGachaKey, JSON.stringify(gacha)); } catch (e) { /* private mode */ }
+
+      let item;
+      do { item = Math.floor(Math.random() * LUCK_ITEMS.length); } while (item === lastLuckItem);
+      lastLuckItem = item;
+      const itemText = 'Lucky item: ' + LUCK_ITEMS[item];
+
+      const card = document.getElementById('luck-fortune');
+      card.classList.remove('tier-n', 'tier-r', 'tier-sr', 'tier-ssr', 'draw');
+      void card.offsetWidth;
+      card.classList.add('tier-' + tier.key, 'draw');
+      const seal = document.getElementById('luck-fortune-seal');
+      seal.textContent = tier.seal;
+      seal.title = tier.seal + '签 (' + tier.pinyin + '): ' + tier.name.toLowerCase();
+      const label = document.getElementById('luck-fortune-label');
+      label.textContent = '';
+      const badge = document.createElement('span');
+      badge.className = 'luck-tier-badge';
+      badge.textContent = tier.stars;
+      label.append(badge, ' ' + tier.name + (tier.odds ? ' · ' + tier.odds : ''));
+      document.getElementById('luck-fortune-text').textContent = text;
+      document.getElementById('luck-fortune-item').textContent = itemText;
+      // The toast gets the same slip in small: seal, stars, name, line
+      const toastFortune = document.getElementById('luck-toast-fortune');
+      toastFortune.className = 'luck-toast-fortune tier-' + tier.key;
+      toastFortune.textContent = '';
+      const toastSeal = document.createElement('span');
+      toastSeal.className = 'luck-toast-seal';
+      toastSeal.textContent = tier.seal;
+      toastSeal.title = seal.title;
+      const toastText = document.createElement('span');
+      toastText.textContent = tier.stars + ' ' + tier.name + ': ' + text;
+      toastFortune.append(toastSeal, toastText);
+
+      // SR sparks burst around whichever slip is in view: the card, or the toast
+      if (tier.key === 'sr') srBurst(mapIsOnScreen(card) ? card : luckToast);
+      if (tier.key === 'ssr') ssrReveal(tier, text, itemText);
+    }
+
+    // SR: a short shine across the slip and a ring of violet sparks
+    function srBurst(card) {
+      if (reduceMotion) return;
+      const r = card.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+      for (let i = 0; i < 14; i++) {
+        const s = document.createElement('div');
+        s.className = 'sr-spark';
+        const a = (i / 14) * Math.PI * 2;
+        const d = 60 + Math.random() * 40;
+        s.style.left = cx + 'px';
+        s.style.top = cy + 'px';
+        s.style.setProperty('--dx', Math.cos(a) * d + 'px');
+        s.style.setProperty('--dy', Math.sin(a) * d * 0.6 + 'px');
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 900);
+      }
+    }
+
+    // SSR: the screen dims, light rays spin, the stick flips in and 大吉 is stamped on it
+    function ssrReveal(tier, text, itemText) {
+      const old = document.querySelector('.ssr-overlay');
+      if (old) old.remove();
+      const overlay = document.createElement('div');
+      overlay.className = 'ssr-overlay' + (reduceMotion ? ' calm' : '');
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-label', 'SSR fortune: ' + text);
+      overlay.innerHTML =
+        '<div class="ssr-rays"></div><div class="ssr-flash"></div>' +
+        '<div class="ssr-card">' +
+          '<p class="ssr-badge">★★★★</p><p class="ssr-rarity">1 in 33</p>' +
+          '<div class="ssr-seal"></div>' +
+          '<p class="ssr-name"></p>' +
+          '<p class="ssr-text"></p>' +
+          '<p class="ssr-item"></p>' +
+          '<p class="ssr-hint">Tap anywhere to keep it</p>' +
+        '</div>';
+      overlay.querySelector('.ssr-seal').textContent = tier.seal;
+      overlay.querySelector('.ssr-name').textContent = tier.name;
+      overlay.querySelector('.ssr-text').textContent = text;
+      overlay.querySelector('.ssr-item').textContent = itemText;
+      document.body.appendChild(overlay);
+
+      if (!reduceMotion) {
+        // Gold confetti bursts out when the seal lands
+        setTimeout(() => {
+          const colors = ['#ffd86b', '#f6c453', '#fff3c4', '#ff9f43', '#ffffff', '#e8b4ff'];
+          for (let i = 0; i < 70; i++) {
+            const p = document.createElement('div');
+            p.className = 'ssr-confetti';
+            const a = Math.random() * Math.PI * 2;
+            const d = 140 + Math.random() * Math.min(window.innerWidth, 900) * 0.45;
+            p.style.setProperty('--dx', Math.cos(a) * d + 'px');
+            p.style.setProperty('--dy', Math.sin(a) * d + 'px');
+            p.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+            p.style.background = colors[i % colors.length];
+            p.style.animationDelay = (Math.random() * 0.15) + 's';
+            overlay.appendChild(p);
+          }
+        }, 1050);
+      }
+
+      let closed = false;
+      const close = () => {
+        if (closed) return;
+        closed = true;
+        overlay.classList.add('closing');
+        setTimeout(() => overlay.remove(), 400);
+        document.removeEventListener('keydown', onKey);
+      };
+      const onKey = e => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') close(); };
+      // A short delay so the tap that drew the SSR does not close it at once
+      setTimeout(() => {
+        overlay.addEventListener('click', close);
+        document.addEventListener('keydown', onKey);
+      }, 600);
+      setTimeout(close, 8000);
+    }
+
+    // ---------- luck flying from the cat to the map ----------
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let flyWaiting = null; // the cat element whose flight waits for the first answer
+
+    function mapIsOnScreen(el) {
+      const r = el.getBoundingClientRect();
+      const visible = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
+      return r.height > 0 && visible > r.height * 0.5;
+    }
+
+    // Where the visitor's country sits on screen right now, on the big map if it
+    // is in view, otherwise on the small map in the toast
+    function luckTargetPoint() {
+      const big = document.getElementById('luck-map-big');
+      const host = mapIsOnScreen(big) ? big : document.getElementById('luck-map-mini');
+      const r = host.getBoundingClientRect();
+      let x = r.left + r.width / 2;
+      let y = r.top + r.height / 2;
+      const proj = host._luckProjection;
+      const idx = luckGeo && lastLuckCountry ? luckGeo.indexById.get(LUCK_ISO[lastLuckCountry]) : undefined;
+      if (proj && idx !== undefined) {
+        const [px, py] = proj(d3.geoCentroid(luckGeo.countries[idx]));
+        if (Number.isFinite(px)) {
+          x = r.left + px * (r.width / host._luckSize[0]);
+          y = r.top + py * (r.height / host._luckSize[1]);
+        }
+      }
+      return [x, y];
+    }
+
+    // If the country is still unknown (pool offline), the luck lands in the middle of the map
+    function releaseWaitingFlight() {
+      if (!flyWaiting) return;
+      const el = flyWaiting;
+      flyWaiting = null;
+      flyLuck(el);
+    }
+
+    function luckRipple(x, y) {
+      const ring = document.createElement('div');
+      ring.className = 'luck-ripple';
+      ring.style.left = x + 'px';
+      ring.style.top = y + 'px';
+      document.body.appendChild(ring);
+      setTimeout(() => ring.remove(), 950);
+    }
+
+    function flyLuck(fromEl) {
+      const from = fromEl.getBoundingClientRect();
+      const x0 = from.left + from.width / 2;
+      const y0 = from.top + from.height / 2;
+      if (reduceMotion) {
+        const [x, y] = luckTargetPoint();
+        luckRipple(x, y);
+        return;
+      }
+      for (let k = 0; k < 3; k++) {
+        const spark = document.createElement('div');
+        spark.className = 'luck-spark';
+        document.body.appendChild(spark);
+        const lift = 70 + Math.random() * 60;
+        const sway = (Math.random() - 0.5) * 80;
+        const duration = 850 + k * 110;
+        const start = performance.now() + k * 70;
+        const step = now => {
+          const t = Math.min(1, Math.max(0, (now - start) / duration));
+          // The target is read every frame, so the sparks follow the toast as it slides in
+          const [x1, y1] = luckTargetPoint();
+          const cx = (x0 + x1) / 2 + sway;
+          const cy = Math.min(y0, y1) - lift;
+          const e = 1 - Math.pow(1 - t, 3);
+          const x = (1 - e) * (1 - e) * x0 + 2 * (1 - e) * e * cx + e * e * x1;
+          const y = (1 - e) * (1 - e) * y0 + 2 * (1 - e) * e * cy + e * e * y1;
+          spark.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + (1.2 - 0.5 * t) + ')';
+          spark.style.opacity = t < 0.85 ? 1 : (1 - t) / 0.15;
+          if (t < 1) {
+            requestAnimationFrame(step);
+          } else {
+            spark.remove();
+            if (k === 0) luckRipple(x1, y1);
+          }
+        };
+        requestAnimationFrame(step);
+      }
+    }
+
     function sendLuck(fromEl) {
-      saveLuckPool(getLuckPool() + 1);
       queueLuck();
+      drawFortune();
+      ensureLuckGeo();
+      if (lastLuckCountry) {
+        flyLuck(fromEl);
+      } else if (!flyWaiting) {
+        // Not known yet where this visitor is: ask the pool right away, fly when it answers
+        flyWaiting = fromEl;
+        clearTimeout(luckFlushTimer);
+        luckFlushTimer = null;
+        scheduleFlush(150);
+      }
       const title = document.getElementById('luck-toast-title');
       title.textContent = lastLuckCountry
         ? '+1 luck from ' + countryName(lastLuckCountry)
         : '+1 luck sent';
       renderLuck();
-      showToast();
+      // The toast belongs to the cat in the top bar. The Send luck button sits
+      // next to the full Luck Map, so it does not need one.
+      if (fromEl === luckIcon) {
+        showToast();
+      } else {
+        hideToast();
+      }
 
       luckCounter.classList.remove('bump');
       void luckCounter.offsetWidth;
